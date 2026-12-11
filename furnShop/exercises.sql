@@ -32,8 +32,11 @@ LIMIT 1;
 
 
 #5
-SELECT o.id, SUM(oi.price * oi.quantity)
-FROM orders o
-JOIN order_items oi ON o.id = oi.order_id
-WHERE o.status = 'Отменен'
-GROUP BY o.id
+SELECT AVG(sum)
+FROM(
+    SELECT o.id, SUM(oi.price * oi.quantity)
+    FROM orders o
+    JOIN order_items oi ON o.id = oi.order_id
+    WHERE o.status = 'Отменен'
+    GROUP BY o.id
+);
